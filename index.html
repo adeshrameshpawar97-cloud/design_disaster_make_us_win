@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SpeedRide Chaos</title>
+<link rel="stylesheet" href="worst.css">
+
+<script>
+
+/* popup every 8 seconds */
+
+function randomPopup(){
+
+var messages = [
+"BOOK RIDE NOW!!!",
+"WHY ARE YOU NOT BOOKING?",
+"LIMITED OFFER!!!",
+"CLICK BOOK NOW!!!",
+"DRIVERS ARE WAITING!!!",
+"RIDE FAST FAST FAST!!!"
+];
+
+var random = Math.floor(Math.random()*messages.length);
+
+alert(messages[random]);
+
+}
+
+setInterval(randomPopup,8000);
+
+
+/* extra annoying popup */
+
+function extraPopup(){
+alert("WHY ARE YOU STILL HERE??? BOOK THE RIDE!!!");
+}
+
+setInterval(extraPopup,15000);
+
+
+/* price chaos */
+
+let price = 100;
+let step = 0;
+
+function updatePrice(){
+
+if(step === 0 || step === 1){
+price += 1000;
+}
+else if(step === 2 || step === 3){
+price -= 900;
+}
+
+document.getElementById("price").innerText = price;
+
+step++;
+
+if(step > 3){
+step = 0;
+}
+
+}
+
+setInterval(updatePrice,3000);
+
+
+/* impossible puzzle */
+
+function checkPuzzle(){
+
+alert("Wrong Answer. Try Again.");
+
+document.getElementById("p1").src =
+"https://picsum.photos/seed/puzzle/200?" + Math.random();
+
+document.getElementById("p2").src =
+"https://picsum.photos/seed/puzzle/200?" + Math.random();
+
+}
+
+
+/* make letters jump */
+
+window.onload = function(){
+
+let elements = document.querySelectorAll("h1,h2,p,marquee,button,label");
+
+elements.forEach(el => {
+
+let text = el.innerText;
+
+el.innerHTML = "";
+
+for(let i=0;i<text.length;i++){
+
+let span = document.createElement("span");
+
+span.innerText = text[i];
+
+span.classList.add("jump");
+
+span.style.animationDelay = (i*0.05)+"s";
+
+el.appendChild(span);
+
+}
+
+});
+
+};
+
+
+/* background color chaos */
+
+setInterval(function(){
+
+var colors=["#ff00ff","#00ffff","#ffff00","#ff8800","#00ff00","#ff0000"];
+
+document.body.style.backgroundColor =
+colors[Math.floor(Math.random()*colors.length)];
+
+},4000);
+
+
+/* page shaking */
+
+setInterval(function(){
+
+document.body.style.marginLeft =
+Math.random()*20+"px";
+
+},300);
+
+
+/* buttons run away from cursor */
+
+document.addEventListener("mousemove", function(e){
+
+let buttons = document.querySelectorAll("button");
+
+buttons.forEach(function(btn){
+
+let rect = btn.getBoundingClientRect();
+
+let distanceX = Math.abs(e.clientX - (rect.left + rect.width/2));
+let distanceY = Math.abs(e.clientY - (rect.top + rect.height/2));
+
+if(distanceX < 100 && distanceY < 60){
+
+btn.style.position = "absolute";
+
+btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+
+}
+
+});
+
+});
+
+
+/* delete input text */
+
+document.addEventListener("input",function(e){
+
+if(e.target.tagName==="INPUT"){
+
+setTimeout(function(){
+
+e.target.value="";
+
+},2000);
+
+}
+
+});
+
+</script>
+
+</head>
+
+<body>
+
+<script>
+alert("WELCOME TO THE WORST RIDE WEBSITE EVER!");
+</script>
+
+<h1>SpeedRide Bike Taxi</h1>
+
+<h2>Navigation</h2>
+
+<button>Home</button>
+<button>Trips</button>
+<button>Book Ride</button>
+<button>Profile</button>
+<button>Help</button>
+<button>Something Else</button>
+
+<marquee>BOOK RIDE NOW BOOK RIDE NOW BOOK RIDE NOW</marquee>
+
+<p>The fastest ride booking service in the city</p>
+
+<h2>Loading Ride System</h2>
+
+<progress value="90" max="100"></progress>
+
+<p>Loading driver data... Please wait forever</p>
+
+<h2>Book Your Ride</h2>
+
+<label>Pickup Location</label><br>
+<input type="text" placeholder="Enter pickup"><br><br>
+
+<label>Destination</label><br>
+<input type="text" placeholder="Enter destination"><br><br>
+
+<h2>Select Vehicle</h2>
+
+<select>
+<option>Bike</option>
+<option>Auto</option>
+<option>Car</option>
+<option>Rocket Bike</option>
+<option>Super Turbo Bike</option>
+<option>Ultra Mega Ride</option>
+</select>
+
+<br><br>
+
+<h2>Ride Pricing</h2>
+
+<p>
+Current Ride Price: ₹<span id="price">100</span>
+</p>
+
+<p>Same price for all distance</p>
+
+<p>*Price may change anytime*</p>
+
+<br>
+
+<button>BOOK NOW</button>
+
+<h2>Driver Information</h2>
+
+<p>Driver Name: Maybe Sameer Fuddi</p>
+<p>Vehicle Number: KA??AB????</p>
+<p>Driver Location: Somewhere nearby Bangkok</p>
+<p>Arrival Time: 2 – 20 minutes</p>
+<p>Driver Rating: ⭐ 3.2 or 4.9</p>
+
+<br><br>
+
+<h2>Solve The Puzzle To Book The Ride</h2>
+
+<p>Find the difference between these two images</p>
+
+<img id="p1" src="https://picsum.photos/seed/puzzle/200">
+<img id="p2" src="https://picsum.photos/seed/puzzle/200">
+
+<br><br>
+
+<input type="text" placeholder="Enter the difference">
+
+<button onclick="checkPuzzle()">SUBMIT PUZZLE</button>
+
+<p>*Ride booking will unlock only if puzzle is solved*</p>
+
+<br><br>
+
+<textarea rows="4" cols="40">
+ENTER ADDRESS HERE
+</textarea>
+
+<marquee behavior="alternate">RIDE RIDE RIDE RIDE RIDE</marquee>
+
+<h2>OUR AMAZING STATISTICS</h2>
+
+<p>69696969 Happy Riders</p>
+<p>420420420 Bikes</p>
+<p>143143143 Cities Covered</p>
+
+<h2>WHAT PEOPLE SAY</h2>
+
+<p>"BEST RIDE EVER IN HUMAN HISTORY!!!"</p>
+<p>"I REACHED MY DESTINATION BEFORE I STARTED!!!"</p>
+<p>"THIS APP CHANGED MY LIFE!!!"</p>
+
+</body>
+</html>
