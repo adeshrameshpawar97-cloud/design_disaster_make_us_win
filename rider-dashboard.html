@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SpeedRide • Rider Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="rider-body">
+  <div class="dashboard-bg"></div>
+
+  <header class="dash-header">
+    <div class="dash-logo">SpeedRide</div>
+    <div class="dash-header-right">
+      <div class="user-chip">
+        <div class="user-avatar">R</div>
+        <div class="user-meta">
+          <span id="riderNameChip">Rider</span>
+          <small id="riderTierChip">Member • Bronze</small>
+        </div>
+      </div>
+      <button class="btn small ghost" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="dash-shell" id="rider-root">
+    <section class="dash-main-grid">
+      <article class="card glass hero-card">
+        <div class="hero-header">
+          <div>
+            <h1>Where are we going, <span id="riderNameHeading">Rider</span>?</h1>
+            <p class="muted">
+              Book safe, affordable rides in seconds and track every journey live.
+            </p>
+          </div>
+          <div class="hero-tag hero-tag-rider">
+            <span class="dot dot-online"></span>
+            <span>Instant booking</span>
+          </div>
+        </div>
+
+        <div class="hero-grid hero-grid-rider">
+          <div class="booking-card">
+            <h3>Book a Ride</h3>
+            <label>
+              <span>Pickup location</span>
+              <input id="pickup" type="text" placeholder="Enter pickup (e.g. Indiranagar)">
+            </label>
+            <label>
+              <span>Destination</span>
+              <input id="destination" type="text" placeholder="Enter destination (e.g. MG Road)">
+            </label>
+            <label>
+              <span>Vehicle type</span>
+              <select id="vehicleType">
+                <option value="Bike">Bike</option>
+                <option value="Auto">Auto</option>
+                <option value="Car">Car</option>
+              </select>
+            </label>
+            <div class="fare-row">
+              <span>Fare estimate</span>
+              <strong id="fareEstimate">₹0</strong>
+            </div>
+            <div class="booking-actions">
+              <button class="btn primary" onclick="bookRide()">Book Ride</button>
+              <button class="btn ghost" onclick="cancelRide()">Cancel</button>
+            </div>
+            <small class="muted">
+              You will see your driver’s details and live ETA after booking.
+            </small>
+          </div>
+
+          <div class="driver-card" id="driverInfoCard">
+            <h3>Your Driver</h3>
+            <p class="muted" id="noActiveRideText">No active ride. Book a ride to see driver details.</p>
+            <div class="driver-info-body" id="activeRideInfo">
+              <div class="driver-main">
+                <div class="avatar-lg">D</div>
+                <div>
+                  <div class="profile-name" id="rideDriverName">Rahul Sharma</div>
+                  <div class="profile-vehicle" id="rideVehicleNumber">KA 01 AB 1234 • Bike</div>
+                  <div class="profile-phone" id="rideDriverRating">⭐ 4.9 (1,240 rides)</div>
+                </div>
+              </div>
+              <div class="driver-meta-grid">
+                <div class="stat-tile small">
+                  <span class="stat-label">ETA</span>
+                  <span class="stat-value" id="rideETA">4 min</span>
+                </div>
+                <div class="stat-tile small">
+                  <span class="stat-label">Pickup</span>
+                  <span class="stat-value" id="ridePickupLabel">—</span>
+                </div>
+                <div class="stat-tile small">
+                  <span class="stat-label">Destination</span>
+                  <span class="stat-value" id="rideDestinationLabel">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card glass stats-card">
+        <h3>Your Statistics</h3>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Total rides</span>
+            <span class="stat-value" id="riderTotalRides">0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Total spent</span>
+            <span class="stat-value" id="riderTotalSpent">₹0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Free ride coupons</span>
+            <span class="stat-value" id="riderCoupons">0</span>
+          </div>
+        </div>
+        <div class="stats-secondary-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Avg. fare per ride</span>
+            <span class="stat-value" id="riderAvgFare">₹0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Most used vehicle</span>
+            <span class="stat-value" id="riderTopVehicle">—</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">This month’s rides</span>
+            <span class="stat-value" id="riderMonthRides">0</span>
+          </div>
+        </div>
+        <div class="reward-box">
+          <strong>Reward rule</strong>
+          <p class="muted">
+            For every <strong>₹2000</strong> you spend, you earn <strong>1 free ride coupon</strong>.
+          </p>
+          <p class="muted" id="riderRewardProgress"></p>
+        </div>
+      </article>
+
+      <article class="card glass safety-card">
+        <h3>Safety Center</h3>
+        <p class="muted">
+          Quickly access SOS, share your route with trusted contacts, and review in-ride safety guidelines.
+        </p>
+        <div class="safety-actions">
+          <button class="btn ghost small" onclick="riderSafetyTips()">View safety tips</button>
+          <button class="btn primary small" onclick="riderQuickShare()">Share trip status</button>
+        </div>
+        <ul class="safety-list">
+          <li>Match the driver photo and vehicle number before you get in the cab or onto the bike.</li>
+          <li>Never share OTP or payment details with anyone who is not your confirmed SpeedRide driver.</li>
+          <li>If a driver behaves suspiciously or looks fake, end the ride in-app and report them immediately.</li>
+        </ul>
+        <div class="safety-quick-grid">
+          <button class="safety-quick-tile" onclick="riderReportDriver()">
+            <span class="safety-quick-label">Report driver</span>
+            <span class="safety-quick-sub">Flag fake or unsafe behaviour</span>
+          </button>
+          <button class="safety-quick-tile" onclick="riderReportVehicle()">
+            <span class="safety-quick-label">Vehicle issue</span>
+            <span class="safety-quick-sub">Report number plate or condition</span>
+          </button>
+          <button class="safety-quick-tile" onclick="riderContactSupport()">
+            <span class="safety-quick-label">Contact support</span>
+            <span class="safety-quick-sub">Talk to SpeedRide help center</span>
+          </button>
+        </div>
+        <small class="muted">In a real app, this would send your live ride link, SOS alerts and let you instantly report fake drivers.</small>
+      </article>
+
+      <article class="card glass history-card">
+        <h3>Ride History</h3>
+        <div class="history-summary">
+          <div class="history-summary-item">
+            <span class="history-summary-label">Last ride</span>
+            <span class="history-summary-value" id="riderLastRide">—</span>
+          </div>
+          <div class="history-summary-item">
+            <span class="history-summary-label">Most used route</span>
+            <span class="history-summary-value" id="riderTopRoute">—</span>
+          </div>
+          <div class="history-summary-item">
+            <span class="history-summary-label">Lifetime distance</span>
+            <span class="history-summary-value" id="riderTotalDistance">—</span>
+          </div>
+        </div>
+        <p class="muted history-empty" id="historyEmptyState">
+          You haven’t completed any rides yet. Your past trips will appear here once you start riding with SpeedRide.
+        </p>
+        <ul class="history-list" id="riderHistoryList">
+          <!-- Filled by dashboard.js -->
+        </ul>
+      </article>
+    </section>
+
+    <section class="card glass leaderboard-card">
+      <div class="leaderboard-header">
+        <div>
+          <h3>Top Spenders</h3>
+          <p class="muted">See how your travel spend compares to other riders.</p>
+        </div>
+      </div>
+      <div class="leaderboard-table-header">
+        <span class="leaderboard-col col-rank">Rank</span>
+        <span class="leaderboard-col col-name">Rider</span>
+        <span class="leaderboard-col col-amount">Money spent</span>
+      </div>
+      <ol class="leaderboard-list" id="riderLeaderboardList">
+        <!-- Filled by dashboard.js -->
+      </ol>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

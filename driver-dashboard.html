@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SpeedRide • Driver Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="driver-body">
+  <div class="dashboard-bg"></div>
+
+  <header class="dash-header">
+    <div class="dash-logo">SpeedRide</div>
+    <div class="dash-header-right">
+      <div class="user-chip">
+        <div class="user-avatar">D</div>
+        <div class="user-meta">
+          <span id="driverNameChip">Driver</span>
+          <small id="driverVehicleChip">Vehicle • —</small>
+        </div>
+      </div>
+      <button class="btn small ghost" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="dash-shell" id="driver-root">
+    <section class="dash-main-grid">
+      <article class="card glass hero-card">
+        <div class="hero-header">
+          <div>
+            <h1>Hello, <span id="driverNameHeading">Driver</span> 👋</h1>
+            <p class="muted">
+              You are live on SpeedRide. Stay online to receive rides and climb the leaderboard.
+            </p>
+          </div>
+          <div class="hero-tag">
+            <span class="dot dot-online"></span>
+            <span>Online</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="map-card">
+            <div class="map-header">
+              <span>Live location (simulated)</span>
+              <small>Bengaluru • Traffic: Moderate</small>
+            </div>
+            <div class="map-body">
+              <div class="map-city">
+                <div class="map-road map-road-1"></div>
+                <div class="map-road map-road-2"></div>
+                <div class="map-car car-1">🚕</div>
+                <div class="map-car car-2">🚗</div>
+                <div class="map-car car-3">🏍️</div>
+                <div class="map-ping"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ride-card">
+            <h3>Current Ride</h3>
+            <p class="muted" id="noRideText">You are waiting for your next ride.</p>
+            <div class="ride-details" id="rideDetails">
+              <div class="ride-row">
+                <span>Pickup</span>
+                <strong id="ridePickup">Indiranagar, 100 ft road</strong>
+              </div>
+              <div class="ride-row">
+                <span>Destination</span>
+                <strong id="rideDestination">MG Road Metro Station</strong>
+              </div>
+              <div class="ride-row">
+                <span>Distance</span>
+                <strong id="rideDistance">7.4 km</strong>
+              </div>
+              <div class="ride-row">
+                <span>Fare</span>
+                <strong id="rideFare">₹185</strong>
+              </div>
+              <button class="btn primary full" onclick="completeSimulatedRide()">Complete Ride</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card glass profile-card">
+        <h3>Your Profile</h3>
+        <div class="profile-main">
+          <div class="avatar-lg">D</div>
+          <div class="profile-meta">
+            <div class="profile-name" id="driverProfileName">Driver</div>
+            <div class="profile-vehicle" id="driverProfileVehicle">—</div>
+            <div class="profile-phone" id="driverProfilePhone">+91 —</div>
+            <div class="profile-email" id="driverProfileEmail">you@speedride.com</div>
+          </div>
+        </div>
+        <div class="profile-badges">
+          <span class="pill small">⭐ 4.9 Driver rating (simulated)</span>
+          <span class="pill small">✅ Verified documents</span>
+        </div>
+        <div class="profile-extra-grid">
+          <div class="profile-extra-tile">
+            <span class="stat-label">Driving on SpeedRide</span>
+            <span class="stat-value">1.5+ years</span>
+          </div>
+          <div class="profile-extra-tile">
+            <span class="stat-label">Preferred areas</span>
+            <span class="stat-value">Indiranagar, MG Road</span>
+          </div>
+          <div class="profile-extra-tile">
+            <span class="stat-label">Support ID</span>
+            <span class="stat-value">DR-2048</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card glass stats-card">
+        <h3>Driver Statistics</h3>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">Total rides</span>
+            <span class="stat-value" id="driverTotalRides">0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Total earnings</span>
+            <span class="stat-value" id="driverTotalEarnings">₹0</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Today’s earnings</span>
+            <span class="stat-value" id="driverTodayEarnings">₹0</span>
+          </div>
+        </div>
+        <div class="reward-box">
+          <strong>Reward rule</strong>
+          <p class="muted">
+            Every time you earn <strong>₹10,000</strong>, the next day’s earnings are
+            <strong>doubled</strong>.
+          </p>
+          <p class="muted" id="driverRewardProgress"></p>
+        </div>
+      </article>
+
+      <article class="card glass safety-card">
+        <h3>Safety Center</h3>
+        <p class="muted">
+          Share your live trip with family, access SOS numbers and see our community guidelines in one place.
+        </p>
+        <div class="safety-actions">
+          <button class="btn ghost small" onclick="driverSafetyTips()">View safety tips</button>
+          <button class="btn primary small" onclick="driverQuickShare()">Share live trip</button>
+        </div>
+        <ul class="safety-list">
+          <li>Never start a trip if the rider name or photo looks suspicious.</li>
+          <li>If you suspect a fake rider or fraud, end the trip and report it from the app.</li>
+          <li>Our team reviews every report and can block fake accounts permanently.</li>
+        </ul>
+        <small class="muted">In the real app, this would let you share a live tracking link, call emergency services and instantly report fake riders.</small>
+      </article>
+    </section>
+
+    <section class="card glass leaderboard-card">
+      <div class="leaderboard-header">
+        <div>
+          <h3>Driver Leaderboard</h3>
+          <p class="muted">Compete with other top earners on SpeedRide this month.</p>
+        </div>
+      </div>
+      <div class="leaderboard-table-header">
+        <span class="leaderboard-col col-rank">Rank</span>
+        <span class="leaderboard-col col-name">Driver</span>
+        <span class="leaderboard-col col-amount">Earnings</span>
+      </div>
+      <ol class="leaderboard-list" id="driverLeaderboardList">
+        <!-- Filled by dashboard.js -->
+      </ol>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
